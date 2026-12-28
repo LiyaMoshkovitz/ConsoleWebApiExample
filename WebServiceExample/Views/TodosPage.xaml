@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+    <!-- הוספת הפניות 
+    xmlns:vm="clr-namespace:WebServiceExample.ViewModels"
+x:DataType="vm:TodosPageViewModel"
+xmlns:models="clr-namespace:WebServiceExample.Models"
+    -->
+
+   
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+             xmlns:vm="clr-namespace:WebServiceExample.ViewModels"
+             x:DataType="vm:TodosPageViewModel"
+             xmlns:models="clr-namespace:WebServiceExample.Models"
+             x:Class="WebServiceExample.Views.TodosPage"
+             Title="TodosPage">
+    <Grid>
+    <VerticalStackLayout Padding="14">
+        <!-- כפתור טעינה -->
+        <Button WidthRequest="150" Text="טען משימות" Command="{Binding LoadTodosCommand }" CornerRadius="18" />
+        <!-- רשימת משימות -->
+            <CollectionView HorizontalOptions="Center" ItemsSource="{Binding Todos}">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout HorizontalOptions="Center" HeightRequest="200"
+                        
+                        VerticalOptions="Center">
+                        <Label Text="אין משימות להצגה" FontSize="20" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Todo">
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
+                            <Label Text="{Binding Id}" FontSize="20" />
+                            <Label Grid.Column="1" Text="{Binding TitleTodo}" FontSize="20" />
+                            <Label Grid.Column="2" Text="{Binding UserId}" FontSize="20" />
+                        </Grid>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
