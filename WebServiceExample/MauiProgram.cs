@@ -25,6 +25,9 @@ namespace WebServiceExample
         {
             // Register your services here
             builder.Services.AddSingleton<Services.Service>();
+            builder.Services.AddSingleton<ViewModels.TodosPageViewModel>();
+            builder.Services.AddTransient<ViewModels.PostDetailsPageViewModel>();
+            builder.Services.AddTransient<Views.PostDetailsPage>();
             return builder;
         }
         public static MauiAppBuilder RegisterViewModels(this MauiAppBuilder builder)
@@ -33,5 +36,8 @@ namespace WebServiceExample
             builder.Services.AddSingleton<ViewModels.TodosPageViewModel>();
             return builder;
         }
+
+
+        
     }
 }

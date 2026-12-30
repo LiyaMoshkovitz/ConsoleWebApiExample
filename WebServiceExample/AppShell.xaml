@@ -12,4 +12,11 @@
         ContentTemplate="{DataTemplate views:TodosPage}"
         Route="MainPage" />
 
+    <ShellContent
+        Title="פרטי פוסט"
+        ContentTemplate="{DataTemplate views:PostDetailsPage}"
+        Route="PostDetailsPage" />
+    
+    
+
 </Shell>
